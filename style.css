@@ -1,0 +1,240 @@
+/* ========================= */
+/*     VARIÁVEIS DE COR      */
+/* ========================= */
+
+:root {
+    --cor-principal: #b30019;   /* vermelho forte */
+    --cor-secundaria: #1f3c88; /* azul discreto */
+    --cinza-claro: #f2f2f2;
+    --cinza-escuro: #222;
+    --preto: #111;
+    --branco: #fff;
+}
+
+/* ========================= */
+/*     ESTILO GERAL          */
+/* ========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--cinza-claro);
+}
+
+/* ========================= */
+/*          HEADER           */
+/* ========================= */
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--cor-principal);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    position: relative; /* permite posicionar a logo */
+}
+
+/* LOGO */
+header .logo {
+    width: 230px;      /* diminui a largura da logo */
+    height: auto;      /* mantém proporção */
+    position: absolute;
+    left: 20px;        /* joga para esquerda */
+    top: 20px;         /* alinha no topo dentro do header */
+    border-radius: 10px;         /* 🔴 Deixa as bordas arredondadas */
+   box-shadow: 
+        0 0 8px rgba(255, 0, 0, 1),
+        0 0 15px rgba(255, 0, 0, 0.9),
+        0 0 25px rgba(255, 0, 0, 1);}
+
+/* ========================= */
+/*           MENU            */
+/* ========================= */
+
+nav {
+    background: var(--cinza-escuro);
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    border-bottom: 4px solid var(--cor-secundaria);
+}
+
+nav a {
+    color: var(--branco);
+    background: #333;
+    padding: 10px 22px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: var(--cor-principal);
+    color: var(--branco);
+}
+
+/* ========================= */
+/*         SEÇÕES            */
+/* ========================= */
+
+section {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+    background: var(--branco);
+    margin-top: 30px;
+    border-radius: 10px;
+
+    /* sombra temática */
+    box-shadow: 0 0 12px rgba(179, 0, 25, 0.07);
+}
+
+/* ========================= */
+/*        TÍTULOS           */
+/* ========================= */
+
+h2 {
+    position: relative;
+    padding-bottom: 12px;
+    font-size: 28px;
+}
+
+h2::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: var(--cor-principal);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    border-radius: 10px;
+}
+
+/* ========================= */
+/*        GALERIA            */
+/* ========================= */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* ========================= */
+/*          TABELA           */
+/* ========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    padding: 12px;
+    border-bottom: 1px solid #bbb;
+}
+
+table th {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+table tr:hover {
+    background: rgba(179, 0, 25, 0.08);
+}
+
+/* ========================= */
+/*        FORMULÁRIO         */
+/* ========================= */
+
+form label {
+    font-weight: bold;
+}
+
+form input,
+form textarea,
+form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+form input,
+form textarea {
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--cor-secundaria);
+    outline: none;
+}
+
+form button {
+    background: var(--preto);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+form button:hover {
+    background: var(--cor-principal);
+    color: var(--branco);
+}
+
+/* ========================= */
+/*      RESPONSIVIDADE       */
+/* ========================= */
+
+@media (max-width: 700px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 500px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        padding: 8px 14px;
+    }
+}
